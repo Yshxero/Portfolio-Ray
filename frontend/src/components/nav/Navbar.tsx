@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useCallback, useState } from "react";
+import { usePathname } from "next/navigation";
 import { Menu, X, Command, Search } from "lucide-react";
 import { scrollToId } from "@/lib/scroll";
 import { NavLogo } from "./NavLogo";
@@ -14,6 +15,7 @@ const navItems = [
 ];
 
 export function Navbar() {
+  const pathname = usePathname();
   const [activeSection, setActiveSection] = useState<string>("home");
   const [mobileOpen,    setMobileOpen]    = useState(false);
   const [cmdOpen,       setCmdOpen]       = useState(false);
@@ -56,6 +58,10 @@ export function Navbar() {
 
   const activeIndex = navItems.findIndex((i) => i.id === activeSection);
   const progressPct = ((activeIndex + 1) / navItems.length) * 100;
+
+  if (pathname?.startsWith("/v2")) {
+    return null;
+  }
 
   return (
     <>

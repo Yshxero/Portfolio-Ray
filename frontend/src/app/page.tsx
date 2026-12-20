@@ -7,6 +7,7 @@ import { Skills } from "@/components/skills/Skills";
 import { Contact } from "@/components/contact/Contact";
 import { MatrixRain } from "@/components/ui/MatrixRain";
 import { DataStreams } from "@/components/ui/DataStreams";
+import { VersionSwitcher } from "@/components/ui/VersionSwitcher";
 
 export default function HomePage() {
 
@@ -15,6 +16,7 @@ export default function HomePage() {
 
       <MatrixRain />
       <DataStreams />
+      <VersionSwitcher currentVersion="v1" />
 
 
       <div

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono } from "next/font/google";
+import { JetBrains_Mono, Space_Grotesk, Inter } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/nav/Navbar";
 import { Analytics } from "@vercel/analytics/react";
@@ -10,22 +10,33 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ["300", "400", "500", "600", "700"],
 });
 
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-space",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+});
+
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+});
+
 export const metadata: Metadata = {
   title: {
     default: "Ray Simon Bantaculo | Computer Engineer & Full-Stack Developer",
     template: "%s | Ray Simon Bantaculo",
   },
   description:
-    "Official portfolio of Ray Simon Bantaculo — Computer Engineer specializing in Full-Stack Development, IoT Systems, Rust Desktop Apps, and Multimodal AI/RAG Architectures.",
+    "Official portfolio of Ray Simon Bantaculo — Computer Engineer specializing in Full-Stack Development, IoT Systems, and Multimodal AI/RAG Architectures.",
   keywords: [
     "Ray Simon Bantaculo",
     "Ray Simon",
     "Bantaculo",
     "Computer Engineer",
     "Full-Stack Developer",
+    "Web Developer",
     "IoT Systems Engineer",
-    "Rust Developer",
-    "Tauri",
     "FastAPI",
     "Next.js Portfolio",
   ],
@@ -57,7 +68,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${jetbrainsMono.variable} antialiased`}>
+      <body className={`${jetbrainsMono.variable} ${spaceGrotesk.variable} ${inter.variable} antialiased`}>
         <Navbar />
         {children}
         <Analytics />
