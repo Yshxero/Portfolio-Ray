@@ -1,15 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="8" fill="#020617"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <circle cx="256" cy="256" r="256" fill="#000000"/>
   <text
-    x="16"
-    y="20"
+    x="256"
+    y="256"
+    fill="#ffffff"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="340"
+    font-weight="400"
     text-anchor="middle"
-    font-size="11"
-    font-family="Arial, Helvetica, sans-serif"
-    font-weight="700"
-    letter-spacing="0.5"
-    fill="#22d3ee"
-  >
-    RS
-  </text>
+    dominant-baseline="central"
+  >R</text>
 </svg>

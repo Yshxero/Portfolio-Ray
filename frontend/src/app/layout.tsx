@@ -32,7 +32,7 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: "Ray Simon Bantaculo | Computer Engineer & Full-Stack Developer",
+    default: "Ray Simon Bantaculo - Portfolio",
     template: "%s | Ray Simon Bantaculo",
   },
   description:
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     title: "Ray Simon Bantaculo | Computer Engineer & Full-Stack Developer",
     description:
-      "Full-Stack, IoT Systems, Rust Desktop & AI/RAG Engineer. Explore interactive portfolio, projects, and tech stack.",
+      "Full-Stack, IoT Systems & AI/RAG Engineer. Explore interactive portfolio, projects, and tech stack.",
     siteName: "Ray Simon Bantaculo Portfolio",
   },
   twitter: {
