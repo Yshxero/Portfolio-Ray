@@ -78,11 +78,12 @@ export function SkillsOrbit() {
         if (el) el.style.transform = `translate3d(${n.x - ICON_SIZE / 2}px, ${n.y - ICON_SIZE / 2}px, 0) scale(${n.z})`;
       }
       ctx.clearRect(0, 0, r.width, r.height);
-      ctx.globalAlpha = 0.35;
+      const isPaper = document.body.getAttribute("data-theme") === "paper";
+      ctx.globalAlpha = isPaper ? 0.45 : 0.35;
       for (let i = 0; i < nodes.length; i++) {
         ctx.beginPath();
-        ctx.arc(nodes[i].x, nodes[i].y, 1.1, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(203,213,225,0.55)";
+        ctx.arc(nodes[i].x, nodes[i].y, 1.2, 0, Math.PI * 2);
+        ctx.fillStyle = isPaper ? "rgba(38,35,35,0.35)" : "rgba(203,213,225,0.55)";
         ctx.fill();
       }
       ctx.globalAlpha = 1;
@@ -91,9 +92,11 @@ export function SkillsOrbit() {
           const a = nodes[i], b = nodes[j];
           const d = Math.hypot(a.x - b.x, a.y - b.y);
           if (d < LINK_DIST) {
-            const alpha = (1 - d / LINK_DIST) * 0.5;
-            ctx.strokeStyle = `rgba(0,212,255,${alpha})`;
-            ctx.lineWidth = 0.8;
+            const alpha = (1 - d / LINK_DIST) * (isPaper ? 0.34 : 0.5);
+            ctx.strokeStyle = isPaper
+              ? `rgba(95,138,28,${alpha})`
+              : `rgba(0,212,255,${alpha})`;
+            ctx.lineWidth = isPaper ? 0.9 : 0.8;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(b.x, b.y);
@@ -110,9 +113,9 @@ export function SkillsOrbit() {
   return (
     <div
       ref={wrapRef}
+      className="skills-orbit-wrap"
       style={{
         position: "relative",
-        height: "580px",
         width: "100%",
         overflow: "hidden",
         borderRadius: "10px",
@@ -123,6 +126,7 @@ export function SkillsOrbit() {
     >
 
       <div
+        className="skills-orbit-glow"
         style={{
           pointerEvents: "none",
           position: "absolute",
@@ -139,6 +143,7 @@ export function SkillsOrbit() {
           style={{ position: "absolute", left: 0, top: 0, willChange: "transform", width: 48, height: 48 }}
         >
           <div
+            className="skills-orbit-node"
             style={{
               width: "52px",
               height: "52px",
@@ -152,21 +157,31 @@ export function SkillsOrbit() {
               cursor: "default",
             }}
             onMouseEnter={(e) => {
+              const isPaper = document.body.getAttribute("data-theme") === "paper";
               (e.currentTarget as HTMLElement).style.transform = "scale(1.15)";
-              (e.currentTarget as HTMLElement).style.borderColor = "rgba(0,212,255,0.5)";
-              (e.currentTarget as HTMLElement).style.boxShadow = "0 0 16px rgba(0,212,255,0.25)";
+              (e.currentTarget as HTMLElement).style.borderColor = isPaper
+                ? "rgba(95,138,28,0.55)"
+                : "rgba(0,212,255,0.5)";
+              (e.currentTarget as HTMLElement).style.boxShadow = isPaper
+                ? "0 8px 20px -6px rgba(38,35,35,0.2)"
+                : "0 0 16px rgba(0,212,255,0.25)";
             }}
             onMouseLeave={(e) => {
+              const isPaper = document.body.getAttribute("data-theme") === "paper";
               (e.currentTarget as HTMLElement).style.transform = "scale(1)";
-              (e.currentTarget as HTMLElement).style.borderColor = "rgba(0,212,255,0.15)";
-              (e.currentTarget as HTMLElement).style.boxShadow = "none";
+              (e.currentTarget as HTMLElement).style.borderColor = isPaper
+                ? "#e4e3de"
+                : "rgba(0,212,255,0.15)";
+              (e.currentTarget as HTMLElement).style.boxShadow = isPaper
+                ? "inset 0 1px 0 #ffffff, 0 4px 10px -4px rgba(38,35,35,0.12)"
+                : "none";
             }}
           >
             <Image src={t.src} alt={t.name} width={32} height={32} />
           </div>
 
           <div
-            className="group-hover:block hidden"
+            className="skills-orbit-tip group-hover:block hidden"
             style={{
               pointerEvents: "none",
               position: "absolute",

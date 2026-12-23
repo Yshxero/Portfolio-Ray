@@ -36,6 +36,7 @@ export function SkillCard({ s }: { s: Skill }) {
 
 
       <div
+        className="skill-card-icon"
         style={{
           width: "40px",
           height: "40px",

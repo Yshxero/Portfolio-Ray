@@ -181,6 +181,7 @@ export function ProjectsCarousel() {
           >
             <button
               id="projects-prev"
+              className="projects-nav-btn"
               onClick={gol}
               aria-label="Previous project"
               style={{
@@ -202,7 +203,7 @@ export function ProjectsCarousel() {
               MISSION {String(active + 1).padStart(2, "0")}/{String(total).padStart(2, "0")}
             </span>
 
-            <div style={{ flex: 1, height: "2px", background: "rgba(0,212,255,0.08)", borderRadius: "1px" }}>
+            <div className="projects-progress-track" style={{ flex: 1, height: "2px", background: "rgba(0,212,255,0.08)", borderRadius: "1px" }}>
               <div
                 style={{
                   height: "100%",
@@ -217,6 +218,7 @@ export function ProjectsCarousel() {
 
             <button
               id="projects-next"
+              className="projects-nav-btn"
               onClick={gor}
               aria-label="Next project"
               style={{
@@ -263,7 +265,9 @@ export function ProjectsCarousel() {
                   setActive(i);
                   setSpotlightKey((k) => k + 1);
                 }}
+                className="project-dot-btn"
                 aria-label={`Go to project ${i + 1}`}
+                data-active={i === active}
                 style={{
                   width: i === active ? "28px" : "6px",
                   height: "6px",
@@ -518,6 +522,7 @@ function SpotlightCard({
         />
         {/* Diagonal gradient overlay */}
         <div
+          className="spotlight-img-overlay"
           style={{
             position: "absolute",
             inset: 0,
@@ -527,6 +532,7 @@ function SpotlightCard({
         />
         {/* Bottom fade for blending */}
         <div
+          className="spotlight-img-fade"
           style={{
             position: "absolute",
             bottom: 0,
@@ -539,6 +545,7 @@ function SpotlightCard({
 
         {/* Code name badge on image */}
         <div
+          className="spotlight-codename"
           style={{
             position: "absolute",
             top: "16px",
@@ -561,6 +568,7 @@ function SpotlightCard({
         {/* Category badge */}
         {project.category && (
           <div
+            className="spotlight-cat-badge"
             style={{
               position: "absolute",
               bottom: "16px",

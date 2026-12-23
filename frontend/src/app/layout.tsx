@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono, Space_Grotesk, Inter } from "next/font/google";
+import { JetBrains_Mono, Instrument_Serif, IBM_Plex_Mono, Inter } from "next/font/google";
 import "./globals.css";
+import "./paper.css";
 import { Navbar } from "@/components/nav/Navbar";
 import { Analytics } from "@vercel/analytics/react";
 
@@ -10,10 +11,17 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ["300", "400", "500", "600", "700"],
 });
 
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space",
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-serif",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400"],
+  style: ["normal", "italic"],
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  variable: "--font-ibm-mono",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
 });
 
 const inter = Inter({
@@ -68,7 +76,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${jetbrainsMono.variable} ${spaceGrotesk.variable} ${inter.variable} antialiased`}>
+      <body className={`${jetbrainsMono.variable} ${instrumentSerif.variable} ${ibmPlexMono.variable} ${inter.variable} antialiased`}>
         <Navbar />
         {children}
         <Analytics />

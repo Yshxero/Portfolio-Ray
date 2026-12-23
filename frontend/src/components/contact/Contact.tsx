@@ -26,9 +26,10 @@ export function Contact() {
   }, []);
 
   return (
-    <div ref={ref} style={{ maxWidth: "1152px", margin: "0 auto", padding: "48px 24px 48px" }}>
+    <div ref={ref} className="contact-inner" style={{ maxWidth: "1152px", margin: "0 auto", padding: "48px 24px 48px" }}>
 
       <div
+        className="contact-inner-header"
         style={{
           opacity: vis ? 1 : 0,
           transform: vis ? "none" : "translateY(20px)",
@@ -36,13 +37,13 @@ export function Contact() {
           marginBottom: "40px",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "16px" }}>
+        <div className="contact-channel-bar" style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "16px" }}>
           <span className="chapter-label">[ OPEN CHANNEL ]</span>
           <span style={{ flex: 1, height: "1px", background: "rgba(0,255,136,0.15)" }} />
         </div>
 
-        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-end", justifyContent: "space-between", gap: "16px" }}>
-          <div>
+        <div className="contact-cta-row" style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-end", justifyContent: "space-between", gap: "16px" }}>
+          <div className="contact-header-copy">
             <div
               style={{
                 display: "flex",
@@ -242,6 +243,7 @@ export function Contact() {
 
 
       <footer
+        className="contact-footer"
         style={{
           marginTop: "60px",
           padding: "20px 0",

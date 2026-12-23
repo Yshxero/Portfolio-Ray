@@ -30,6 +30,8 @@ export function FilterPills({ active, setActive }: Props) {
             <button
               key={g}
               id={`filter-${g.replace(/[\s/]/g, "-").toLowerCase()}`}
+              className="skill-filter-pill"
+              data-active={isActive}
               onClick={() => setActive(g)}
               style={{
                 display: "inline-flex",

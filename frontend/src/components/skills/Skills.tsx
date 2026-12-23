@@ -35,8 +35,9 @@ export function Skills() {
   }, []);
 
   return (
-    <div ref={ref} style={{ maxWidth: "1280px", margin: "0 auto", padding: "0 24px 64px" }}>
+    <div ref={ref} className="skills-inner" style={{ maxWidth: "1280px", margin: "0 auto", padding: "0 24px 64px" }}>
       <div
+        className="skills-inner-header"
         style={{
           paddingTop: "16px",
           paddingBottom: "24px",
@@ -90,6 +91,7 @@ export function Skills() {
       </div>
 
       <div
+        className="skills-filter-wrap"
         style={{
           opacity: vis ? 1 : 0,
           transition: "opacity 0.7s ease 0.2s",
