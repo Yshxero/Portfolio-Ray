@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useCallback, useState } from "react";
+import { useEffect, useCallback, useState, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import { Menu, X, Search, ArrowUpRight } from "lucide-react";
 import { scrollToId } from "@/lib/scroll";
 import { site } from "@/data/site";
 import { NavLogo } from "./NavLogo";
 import { CommandPalette } from "@/components/ui/CommandPalette";
+import { BulbToggle } from "@/components/ui/BulbToggle";
 
 const navItems = [
   { id: "home",     label: "About",    short: "ABOUT"  },
@@ -22,6 +23,42 @@ export function Navbar() {
   const [mobileOpen,    setMobileOpen]    = useState(false);
   const [cmdOpen,       setCmdOpen]       = useState(false);
   const [scrolled,      setScrolled]      = useState(false);
+
+  const isDark = useSyncExternalStore(
+    (onStoreChange) => {
+      const handler = () => onStoreChange();
+      window.addEventListener("paper-mode-change", handler);
+      window.addEventListener("storage", handler);
+      return () => {
+        window.removeEventListener("paper-mode-change", handler);
+        window.removeEventListener("storage", handler);
+      };
+    },
+    () => {
+      try {
+        return window.localStorage.getItem("paper-mode") === "dark";
+      } catch {
+        return false;
+      }
+    },
+    () => false
+  );
+
+  useEffect(() => {
+    document.body.setAttribute("data-mode", isDark ? "dark" : "light");
+  }, [isDark]);
+
+  const toggleMode = useCallback(() => {
+    const next = !isDark;
+    const mode = next ? "dark" : "light";
+    document.body.setAttribute("data-mode", mode);
+    try {
+      window.localStorage.setItem("paper-mode", mode);
+    } catch {
+      // ignore storage errors
+    }
+    window.dispatchEvent(new Event("paper-mode-change"));
+  }, [isDark]);
 
   const handleNavClick = useCallback((id: string) => {
     scrollToId(id);
@@ -262,12 +299,7 @@ export function Navbar() {
   return (
     <>
       <CommandPalette open={cmdOpen} onClose={() => setCmdOpen(false)} />
-      <header
-        className="paper-nav"
-        style={{
-          background: scrolled ? "rgba(245, 245, 242, 0.94)" : "rgba(245, 245, 242, 0.78)",
-        }}
-      >
+      <header className="paper-nav" data-scrolled={scrolled}>
         <div className="paper-nav-inner">
           <button
             type="button"
@@ -295,15 +327,7 @@ export function Navbar() {
           </nav>
 
           <div className="paper-nav-right">
-            <button
-              type="button"
-              className="paper-cmd-btn"
-              onClick={() => setCmdOpen(true)}
-              title="Search or run command (Ctrl+K / Cmd+K)"
-            >
-              <Search size={12} />
-              <span>⌘K</span>
-            </button>
+            <BulbToggle isDark={isDark} onToggle={toggleMode} />
 
             <a
               href={`mailto:${site.email}`}
@@ -316,42 +340,27 @@ export function Navbar() {
             </a>
           </div>
 
-          <button
-            type="button"
-            className="paper-mobile-toggle"
-            onClick={() => setMobileOpen((o) => !o)}
-            aria-label={mobileOpen ? "Close menu" : "Open menu"}
-          >
-            {mobileOpen ? <X size={18} /> : <Menu size={18} />}
-          </button>
+          <div className="paper-mobile-actions">
+            <BulbToggle isDark={isDark} onToggle={toggleMode} />
+            <button
+              type="button"
+              className="paper-mobile-toggle"
+              onClick={() => setMobileOpen((o) => !o)}
+              aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            >
+              {mobileOpen ? <X size={18} /> : <Menu size={18} />}
+            </button>
+          </div>
         </div>
       </header>
 
       {mobileOpen && (
         <div
-          style={{
-            position: "fixed",
-            inset: 0,
-            zIndex: 55,
-            background: "rgba(23, 23, 23, 0.25)",
-            backdropFilter: "blur(6px)",
-          }}
+          className="paper-mobile-backdrop"
           onMouseDown={() => setMobileOpen(false)}
         >
           <div
-            style={{
-              position: "absolute",
-              top: "68px",
-              left: 0,
-              right: 0,
-              background: "#fafaf7",
-              borderBottom: "1px solid #e6e5e0",
-              boxShadow: "0 16px 32px -12px rgba(23, 23, 23, 0.16)",
-              padding: "14px 18px 20px",
-              display: "flex",
-              flexDirection: "column",
-              gap: "6px",
-            }}
+            className="paper-mobile-drawer"
             onMouseDown={(e) => e.stopPropagation()}
           >
             {navItems.map((item) => {
@@ -361,18 +370,8 @@ export function Navbar() {
                   key={item.id}
                   type="button"
                   onClick={() => handleNavClick(item.id)}
-                  style={{
-                    width: "100%",
-                    textAlign: "left",
-                    padding: "12px 14px",
-                    borderRadius: "10px",
-                    border: "1px solid transparent",
-                    background: isActive ? "#ecebe6" : "transparent",
-                    color: "#171717",
-                    fontSize: "0.92rem",
-                    fontWeight: isActive ? 600 : 450,
-                    cursor: "pointer",
-                  }}
+                  className="paper-mobile-drawer-link"
+                  data-active={isActive}
                 >
                   {item.label}
                 </button>

@@ -76,7 +76,15 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${jetbrainsMono.variable} ${instrumentSerif.variable} ${ibmPlexMono.variable} ${inter.variable} antialiased`}>
+      <body
+        suppressHydrationWarning
+        className={`${jetbrainsMono.variable} ${instrumentSerif.variable} ${ibmPlexMono.variable} ${inter.variable} antialiased`}
+      >
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var m=localStorage.getItem('paper-mode');if(m==='dark'||m==='light')document.body.setAttribute('data-mode',m);}catch(e){}`,
+          }}
+        />
         <Navbar />
         {children}
         <Analytics />

@@ -31,9 +31,11 @@ export function HeroEditorial() {
     let last = performance.now();
 
     const layout = () => {
+      if (window.innerWidth <= 980) return;
+
       const count = ORBIT_IMAGES.length;
-      const rx = window.innerWidth < 640 ? 150 : 280; // horizontal radius
-      const ry = window.innerWidth < 640 ? 28 : 42;   // vertical ellipse tilt
+      const rx = 280; // horizontal radius
+      const ry = 42;  // vertical ellipse tilt
 
       for (let i = 0; i < count; i++) {
         const el = itemRefs.current[i];
@@ -65,7 +67,7 @@ export function HeroEditorial() {
     const tick = (now: number) => {
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
-      if (!pausedRef.current && !prefersReduced) {
+      if (!pausedRef.current && !prefersReduced && window.innerWidth > 980) {
         angleRef.current += dt * 0.28; // calm ~22s full orbit
         layout();
       }
@@ -127,6 +129,22 @@ export function HeroEditorial() {
             <span className="btn-circle">
               <FileText size={13} strokeWidth={2} />
             </span>
+          </a>
+        </div>
+
+        {/* Compact mobile social quick-links (desktop uses the floating right card) */}
+        <div className="paper-mobile-socials" aria-label="Social links">
+          <a href={site.github} target="_blank" rel="noreferrer" className="paper-mobile-social-pill">
+            <Github size={13} />
+            <span>GitHub</span>
+          </a>
+          <a href={site.linkedin} target="_blank" rel="noreferrer" className="paper-mobile-social-pill">
+            <Linkedin size={13} />
+            <span>LinkedIn</span>
+          </a>
+          <a href={`mailto:${site.email}`} className="paper-mobile-social-pill">
+            <Mail size={13} />
+            <span>Email</span>
           </a>
         </div>
       </div>
@@ -193,6 +211,26 @@ export function HeroEditorial() {
             sizes="(max-width: 768px) 300px, 460px"
             className="paper-portrait-img"
           />
+        </div>
+
+        {/* Mobile-only swipeable project strip replacing the 3D orbit */}
+        <div className="paper-mobile-strip" aria-label="Featured project previews">
+          {ORBIT_IMAGES.map((item) => (
+            <a
+              key={item.src}
+              href="#projects"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToId("projects");
+              }}
+              className="paper-mobile-strip-card"
+            >
+              <div className="paper-mobile-strip-thumb">
+                <img src={item.src} alt={item.alt} />
+              </div>
+              <span>{item.alt}</span>
+            </a>
+          ))}
         </div>
 
         {/* Right Tilted Social Quick-Links Card */}
