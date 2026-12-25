@@ -274,7 +274,7 @@ export function Contact() {
             transition: "color 0.2s",
           }}
         >
-          [SCROLL_TO_TOP ↑]
+          [↑]
         </a>
       </footer>
     </div>

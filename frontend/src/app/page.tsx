@@ -23,7 +23,6 @@ export default function HomePage() {
 
         <section id="projects" className="paper-section paper-projects-section">
           <SectionIntro
-            number="01"
             lead="Selected work."
             muted="Systems, products, and experiments shipped."
           />
@@ -34,7 +33,6 @@ export default function HomePage() {
 
         <section id="skills" className="paper-section paper-skills-section">
           <SectionIntro
-            number="02"
             lead="Tools of the trade."
             muted="Stacks behind the builds."
           />
@@ -45,7 +43,6 @@ export default function HomePage() {
 
         <section id="contact" className="paper-section paper-contact-section">
           <SectionIntro
-            number="03"
             lead="Let's connect."
             muted="Open to collaborations and full-time roles."
           />
@@ -57,17 +54,14 @@ export default function HomePage() {
 }
 
 function SectionIntro({
-  number,
   lead,
   muted,
 }: {
-  number: string;
   lead: string;
   muted: string;
 }) {
   return (
     <div className="paper-section-intro">
-      <span className="paper-section-kicker">{number} / Portfolio</span>
       <div className="paper-section-heading-row">
         <h2>
           {lead} <span>{muted}</span>

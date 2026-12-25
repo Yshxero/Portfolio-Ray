@@ -11,7 +11,7 @@ const ORBIT_IMAGES = [
   { src: "/projects/tanim-web.png", alt: "TANIM" },
   { src: "/projects/senior-systems.png", alt: "Senior Systems" },
   { src: "/projects/password-manager.png", alt: "Password Manager" },
-  { src: "/projects/microservices-ecommerce.png", alt: "Microservices E-commerce" },
+  { src: "/projects/cafe-finder.png", alt: "Cafe Finder" },
   { src: "/projects/TapDrop.png", alt: "TapDrop IoT" },
   { src: "/projects/CPELEX.png", alt: "CPELEX" },
   { src: "/projects/EggClassifier.png", alt: "Egg Classifier" },
@@ -52,7 +52,11 @@ export function HeroEditorial() {
 
         const scale = 0.7 + depth * 0.34;
         const opacity = 0.48 + depth * 0.52;
-        const zIndex = cosT < 0 ? 2 : 6; // portrait sits at zIndex: 4
+        // Continuous depth sorting: back (2..498) < portrait (500) < front (501..999)
+        const zIndex =
+          cosT < 0
+            ? Math.round(2 + (cosT + 1) * 496)
+            : Math.round(501 + cosT * 498);
         const tiltY = -sinT * 18;
 
         el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(3)}) perspective(900px) rotateY(${tiltY.toFixed(1)}deg)`;
@@ -88,10 +92,10 @@ export function HeroEditorial() {
     <section id="home" className="paper-hero">
       {/* Top Centered Editorial Copy */}
       <div className="paper-hero-top">
-        <div className="paper-hero-eyebrow">
+        {/* <div className="paper-hero-eyebrow">
           <span className="paper-status-dot" />
           <span>Computer Engineer · Open to opportunities</span>
-        </div>
+        </div> */}
 
         <h1 className="paper-hero-title">
           Thoughtful systems
@@ -201,7 +205,7 @@ export function HeroEditorial() {
           ))}
         </div>
 
-        {/* Centered Portrait (sits at z-index: 4, between back & front cards) */}
+        {/* Centered Portrait (sits at z-index: 500, between back & front cards) */}
         <div className="paper-portrait-wrap">
           <Image
             src="/profile.svg"
@@ -286,12 +290,12 @@ export function HeroEditorial() {
             <p>
               Based in the Philippines.
               <br />
-              15+ shipped builds across stacks.
+              20+ shipped builds across stacks.
             </p>
             <div className="paper-avatar-stack">
               <span className="paper-chip-mini">AI</span>
               <span className="paper-chip-mini">Web</span>
-              <span className="paper-chip-mini">Rust</span>
+              <span className="paper-chip-mini">Mobile</span>
               <span className="paper-chip-mini moss">IoT</span>
             </div>
           </div>

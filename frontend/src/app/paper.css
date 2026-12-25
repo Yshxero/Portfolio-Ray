@@ -425,6 +425,7 @@ html:has(body[data-theme="paper"]) {
 /* Central stage with portrait + floating orbit + tilted side cards */
 .paper-hero-stage {
   position: relative;
+  z-index: 1;
   width: 100%;
   max-width: 1240px;
   flex: 1;
@@ -452,7 +453,7 @@ html:has(body[data-theme="paper"]) {
 /* Centered portrait silhouette emerging cleanly from bottom edge */
 .paper-portrait-wrap {
   position: relative;
-  z-index: 4;
+  z-index: 500;
   width: clamp(290px, 34vw, 460px);
   height: clamp(340px, 49svh, 510px);
   display: flex;
@@ -470,7 +471,7 @@ html:has(body[data-theme="paper"]) {
   -webkit-mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
 }
 
-/* True depth-sorted orbit layer: back cards (z-index: 2) behind portrait (4), front cards (6) across torso */
+/* True depth-sorted orbit layer: back cards (2..498) behind portrait (500), front cards (501..999) across torso */
 .paper-orbit-layer {
   position: absolute;
   left: 50%;
@@ -511,7 +512,7 @@ html:has(body[data-theme="paper"]) {
 /* Tilted side paper cards */
 .paper-float-card {
   position: absolute;
-  z-index: 6;
+  z-index: 1010;
   background: #fbfbf8;
   border: 1px solid #e8e7e6;
   border-radius: 16px;
@@ -645,7 +646,7 @@ html:has(body[data-theme="paper"]) {
   position: absolute;
   left: clamp(8px, 3vw, 48px);
   bottom: 24px;
-  z-index: 6;
+  z-index: 1010;
   max-width: 210px;
 }
 
@@ -695,7 +696,7 @@ html:has(body[data-theme="paper"]) {
   position: absolute;
   right: clamp(8px, 3vw, 48px);
   bottom: 24px;
-  z-index: 6;
+  z-index: 1010;
   text-align: right;
   max-width: 200px;
 }
@@ -731,25 +732,12 @@ html:has(body[data-theme="paper"]) {
   margin-bottom: 22px;
 }
 
-.paper-section-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: #5f8a1c;
-  font-family: var(--font-ibm-mono), "IBM Plex Mono", monospace;
-  font-size: 0.68rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
 .paper-section-heading-row {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 12px 24px;
-  margin-top: 6px;
 }
 
 .paper-section-heading-row h2 {
@@ -879,6 +867,92 @@ body[data-theme="paper"] .archive-card-cta {
   color: #41433e;
   font-family: var(--font-inter), Inter, sans-serif;
   font-weight: 550;
+}
+
+body[data-theme="paper"] .archive-toggle-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 34px;
+}
+
+body[data-theme="paper"] .archive-toggle-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(38, 35, 35, 0.14));
+}
+
+body[data-theme="paper"] .archive-toggle-line-r {
+  background: linear-gradient(90deg, rgba(38, 35, 35, 0.14), transparent);
+}
+
+body[data-theme="paper"] .archive-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 6px 0 20px;
+  border-radius: 999px;
+  background: #fbfbf8;
+  color: #171717;
+  border: 1px solid rgba(38, 35, 35, 0.12);
+  font-family: var(--font-inter), Inter, sans-serif;
+  font-size: 0.84rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow:
+    inset 0 0 0.4px 1.2px rgba(255, 255, 255, 0.7),
+    inset 0 2px 0 #ffffff,
+    0 2px 6px rgba(23, 23, 23, 0.06);
+  transition: transform 0.18s cubic-bezier(0.23, 1, 0.32, 1), border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+body[data-theme="paper"] .archive-toggle-btn:hover {
+  transform: translateY(-1px);
+  background: #ffffff;
+  border-color: rgba(38, 35, 35, 0.24);
+  box-shadow:
+    inset 0 2px 0 #ffffff,
+    0 8px 18px -6px rgba(23, 23, 23, 0.12);
+}
+
+body[data-theme="paper"] .archive-toggle-btn:active {
+  transform: scale(0.97);
+}
+
+body[data-theme="paper"] .archive-toggle-meta {
+  font-family: var(--font-ibm-mono), "IBM Plex Mono", monospace;
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: rgba(38, 35, 35, 0.5);
+  padding-left: 10px;
+  border-left: 1px solid rgba(38, 35, 35, 0.12);
+  opacity: 1;
+}
+
+body[data-theme="paper"] .archive-toggle-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: #1d1d1b;
+  color: #fbfbf8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.28s cubic-bezier(0.23, 1, 0.32, 1), background 0.2s ease;
+}
+
+body[data-theme="paper"] .archive-toggle-btn:hover .archive-toggle-icon {
+  background: #5f8a1c;
+}
+
+body[data-theme="paper"] .archive-toggle-icon.is-open {
+  transform: rotate(180deg);
 }
 
 body[data-theme="paper"] .badge-tech {
@@ -1794,10 +1868,6 @@ body[data-theme="paper"][data-mode="dark"] .paper-mobile-strip-thumb {
 }
 
 /* Sections & Dividers */
-body[data-theme="paper"][data-mode="dark"] .paper-section-kicker {
-  color: #9ece4e;
-}
-
 body[data-theme="paper"][data-mode="dark"] .paper-section-heading-row h2 {
   color: #f2f1ec;
 }
@@ -1895,6 +1965,43 @@ body[data-theme="paper"][data-mode="dark"] .archive-card-footer {
 
 body[data-theme="paper"][data-mode="dark"] .archive-card-cta {
   color: #b1dc66;
+}
+
+body[data-theme="paper"][data-mode="dark"] .archive-toggle-line {
+  background: linear-gradient(90deg, transparent, rgba(242, 241, 236, 0.14));
+}
+
+body[data-theme="paper"][data-mode="dark"] .archive-toggle-line-r {
+  background: linear-gradient(90deg, rgba(242, 241, 236, 0.14), transparent);
+}
+
+body[data-theme="paper"][data-mode="dark"] .archive-toggle-btn {
+  background: #1d1d1a;
+  color: #f2f1ec;
+  border-color: rgba(242, 241, 236, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 6px 16px rgba(0, 0, 0, 0.28);
+}
+
+body[data-theme="paper"][data-mode="dark"] .archive-toggle-btn:hover {
+  background: #252521;
+  border-color: rgba(158, 206, 78, 0.45);
+}
+
+body[data-theme="paper"][data-mode="dark"] .archive-toggle-meta {
+  color: rgba(242, 241, 236, 0.5);
+  border-left-color: rgba(242, 241, 236, 0.14);
+}
+
+body[data-theme="paper"][data-mode="dark"] .archive-toggle-icon {
+  background: #f2f1ec;
+  color: #171717;
+}
+
+body[data-theme="paper"][data-mode="dark"] .archive-toggle-btn:hover .archive-toggle-icon {
+  background: #9ece4e;
+  color: #171717;
 }
 
 body[data-theme="paper"][data-mode="dark"] .badge-tech {

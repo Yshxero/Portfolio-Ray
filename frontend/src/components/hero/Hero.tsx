@@ -40,7 +40,7 @@ export function Hero() {
       </div>
       <div className="hero-bottom">
         <span className="scroll-cue"><ArrowDownRight size={16} /> SCROLL TO EXPLORE</span>
-        <div className="hero-stats"><div><strong>15+</strong><span>PROJECTS</span></div><div><strong>30+</strong><span>TECHNOLOGIES</span></div><div><strong>03</strong><span>CORE DOMAINS</span></div></div>
+        <div className="hero-stats"><div><strong>20+</strong><span>PROJECTS</span></div><div><strong>30+</strong><span>TECHNOLOGIES</span></div><div><strong>03</strong><span>CORE DOMAINS</span></div></div>
       </div>
     </section>
   );

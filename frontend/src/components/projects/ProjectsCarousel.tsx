@@ -7,6 +7,7 @@ import { ProjectModal } from "./ProjectModal";
 import {
   ChevronLeft,
   ChevronRight,
+  ChevronDown,
   ExternalLink,
   Github,
   FileText,
@@ -46,12 +47,16 @@ function getCategoryAccent(cat?: string) {
 
 /* ── main component ─────────────────────── */
 
+const ARCHIVE_INITIAL_COUNT = 6;
+
 export function ProjectsCarousel() {
   const [category, setCategory] = useState<ProjectCategory>("All");
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [spotlightKey, setSpotlightKey] = useState(0); // for re-triggering animation
+  const [archiveExpanded, setArchiveExpanded] = useState(false);
+  const archiveHeaderRef = useRef<HTMLDivElement>(null);
 
   const filteredProjects = useMemo(() => {
     if (category === "All") return projects;
@@ -63,11 +68,17 @@ export function ProjectsCarousel() {
     return archiveProjects.filter((p) => p.category === category);
   }, [category]);
 
+  const visibleArchive = archiveExpanded
+    ? filteredArchive
+    : filteredArchive.slice(0, ARCHIVE_INITIAL_COUNT);
+  const hiddenArchiveCount = Math.max(0, filteredArchive.length - ARCHIVE_INITIAL_COUNT);
+
   const total = filteredProjects.length;
 
   useEffect(() => {
     setActive(0);
     setSpotlightKey((k) => k + 1);
+    setArchiveExpanded(false);
   }, [category]);
 
   const gor = useCallback(() => {
@@ -305,7 +316,10 @@ export function ProjectsCarousel() {
 
       {/* ── Archive Grid ──────────────────────── */}
       {filteredArchive.length > 0 && (
-        <div style={{ marginTop: "72px" }}>
+        <div
+          ref={archiveHeaderRef}
+          style={{ marginTop: "72px", scrollMarginTop: "88px" }}
+        >
           <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "28px" }}>
             <span
               style={{
@@ -342,7 +356,7 @@ export function ProjectsCarousel() {
               gap: "20px",
             }}
           >
-            {filteredArchive.map((ap, i) => {
+            {visibleArchive.map((ap, i) => {
               const catAccent = getCategoryAccent(ap.category);
               return (
                 <div
@@ -350,7 +364,7 @@ export function ProjectsCarousel() {
                   className="archive-card"
                   style={{
                     "--cat-accent": catAccent.color,
-                    animationDelay: `${i * 0.08}s`,
+                    animationDelay: `${Math.min(i, 5) * 0.06}s`,
                   } as React.CSSProperties}
                   onClick={() => setSelectedProject(ap)}
                 >
@@ -359,8 +373,9 @@ export function ProjectsCarousel() {
                     <div
                       style={{
                         display: "flex",
-                        alignItems: "center",
+                        alignItems: "flex-start",
                         justifyContent: "space-between",
+                        gap: "8px",
                         marginBottom: "10px",
                       }}
                     >
@@ -373,6 +388,7 @@ export function ProjectsCarousel() {
                           background: catAccent.dim,
                           padding: "2px 8px",
                           borderRadius: "4px",
+                          whiteSpace: "nowrap",
                         }}
                       >
                         {ap.codeName || "ARCHIVE"}
@@ -383,6 +399,7 @@ export function ProjectsCarousel() {
                           fontSize: "0.58rem",
                           color: "var(--text-muted)",
                           letterSpacing: "0.04em",
+                          textAlign: "right",
                         }}
                       >
                         {ap.status || "COMPLETED"}
@@ -479,6 +496,46 @@ export function ProjectsCarousel() {
               );
             })}
           </div>
+
+          {hiddenArchiveCount > 0 && (
+            <div className="archive-toggle-wrap">
+              <span className="archive-toggle-line" aria-hidden="true" />
+              <button
+                type="button"
+                className="archive-toggle-btn"
+                aria-expanded={archiveExpanded}
+                onClick={() => {
+                  if (archiveExpanded) {
+                    setArchiveExpanded(false);
+                    archiveHeaderRef.current?.scrollIntoView({
+                      behavior: "smooth",
+                      block: "start",
+                    });
+                  } else {
+                    setArchiveExpanded(true);
+                  }
+                }}
+              >
+                <span className="archive-toggle-label">
+                  {archiveExpanded
+                    ? "Show fewer projects"
+                    : `Show ${hiddenArchiveCount} more`}
+                </span>
+                {!archiveExpanded && (
+                  <span className="archive-toggle-meta">
+                    {filteredArchive.length} total
+                  </span>
+                )}
+                <span
+                  className={`archive-toggle-icon ${archiveExpanded ? "is-open" : ""}`}
+                  aria-hidden="true"
+                >
+                  <ChevronDown size={15} strokeWidth={2.2} />
+                </span>
+              </button>
+              <span className="archive-toggle-line archive-toggle-line-r" aria-hidden="true" />
+            </div>
+          )}
         </div>
       )}
 
